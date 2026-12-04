@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<!-- Document metadata and stylesheet -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoboReq — Intelligent Procurement Agent</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Authentication Screen: Sign In, Create Account, Password Reset, and Demo Login -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-shell">
+      <!-- Left marketing/feature highlights column -->
+      <div class="auth-hero">
+        <div class="brand auth-brand">
+          <b>R</b>
+          <span>
+            <strong>RoboReq</strong>
+            <small>INTELLIGENT PROCUREMENT AGENT</small>
+          </span>
+        </div>
+        <h1>Autonomous procurement, built for speed &amp; clarity.</h1>
+        <p class="auth-lead">
+          Replace manual quotation comparisons, scattered spreadsheets, and slow requisition approvals with an AI agent that audits, compares, and acts on your live workspace.
+        </p>
+        <div class="auth-highlights">
+          <div class="auth-pill">
+            <span class="pill-dot"></span>
+            <div>
+              <strong>Tool-Calling AI Agent</strong>
+              <small>Audits pending requisitions, compares PKR quotes &amp; drafts RFQs</small>
+            </div>
+          </div>
+          <div class="auth-pill">
+            <span class="pill-dot teal"></span>
+            <div>
+              <strong>Gemini API Ready</strong>
+              <small>Connect your Google Gemini API key or test with the built-in agent</small>
+            </div>
+          </div>
+          <div class="auth-pill">
+            <span class="pill-dot"></span>
+            <div>
+              <strong>Mobile-First Workspace</strong>
+              <small>Approve requisitions and review vendor quotes from any device</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right authentication form card -->
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Sign in</button>
+          <button type="button" class="auth-tab" data-auth-tab="signup">Create account</button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="loginForm" class="auth-form">
+          <div class="field">
+            <label for="loginEmail">Work email</label>
+            <input id="loginEmail" name="email" type="email" placeholder="admin@roboreq.pk" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <div class="pw-wrap">
+              <input id="loginPassword" name="password" type="password" placeholder="Enter your password" required autocomplete="current-password">
+              <button type="button" class="pw-toggle" data-toggle-pw="loginPassword" aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <div class="auth-row">
+            <label class="check-label">
+              <input type="checkbox" id="rememberMe" checked>
+              <span>Keep me signed in</span>
+            </label>
+            <button type="button" class="link-btn" id="forgotPwBtn">Forgot password?</button>
+          </div>
+          <div id="loginError" class="auth-error" hidden></div>
+          <button type="submit" class="primary auth-submit">Sign in to Workspace →</button>
+        </form>
+
+        <!-- Create Account Form -->
+        <form id="signupForm" class="auth-form" hidden>
+          <div class="field">
+            <label for="signupName">Full name</label>
+            <input id="signupName" name="name" type="text" placeholder="Ayesha Khan" required autocomplete="name">
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="signupEmail">Work email</label>
+              <input id="signupEmail" name="email" type="email" placeholder="ayesha@org.pk" required autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="signupRole">Role</label>
+              <select id="signupRole" name="role">
+                <option value="Administrator">Administrator</option>
+                <option value="Procurement Lead">Procurement Lead</option>
+                <option value="Finance Reviewer">Finance Reviewer</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="signupOrg">Organization / Workspace</label>
+            <input id="signupOrg" name="org" type="text" placeholder="e.g. NUST Procurement" required>
+          </div>
+          <div class="field">
+            <label for="signupPassword">Password (min 6 chars)</label>
+            <div class="pw-wrap">
+              <input id="signupPassword" name="password" type="password" minlength="6" placeholder="Create a password" required autocomplete="new-password">
+              <button type="button" class="pw-toggle" data-toggle-pw="signupPassword" aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <div id="signupError" class="auth-error" hidden></div>
+          <button type="submit" class="primary auth-submit">Create account &amp; enter →</button>
+        </form>
+
+        <!-- Password Reset Panel -->
+        <div id="forgotPanel" class="auth-form" hidden>
+          <p class="sub" style="margin:0 0 12px">Enter your registered email to reset your local workspace password.</p>
+          <div class="field">
+            <label for="resetEmail">Registered email</label>
+            <input id="resetEmail" type="email" placeholder="admin@roboreq.pk">
+          </div>
+          <div class="field">
+            <label for="resetNewPw">New password</label>
+            <input id="resetNewPw" type="password" minlength="6" placeholder="New password (min 6 chars)">
+          </div>
+          <div id="resetMsg" class="auth-error" hidden></div>
+          <div class="actions" style="justify-content:space-between">
+            <button type="button" class="secondary" id="backToLoginBtn">← Back</button>
+            <button type="button" class="primary" id="confirmResetBtn">Reset password</button>
+          </div>
+        </div>
+
+        <div class="auth-divider"><span>Quick demo access</span></div>
+        <div class="demo-btns">
+          <button type="button" class="secondary demo-btn" data-demo="admin">Demo Admin</button>
+          <button type="button" class="secondary demo-btn" data-demo="lead">Procurement Lead</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace App Shell (shown after sign-in) -->
+  <div id="appShell" class="app" hidden>
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+    <!-- Collapsible Left Navigation Sidebar -->
+    <aside id="sidebar">
+      <div class="brand">
+        <b>R</b>
+        <span>
+          <strong>RoboReq</strong>
+          <small>INTELLIGENT PROCUREMENT</small>
+        </span>
+        <button type="button" id="closeSidebar" class="sidebar-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="workspace" id="workspaceBadge">
+        <span class="ws-dot">●</span>
+        <span id="workspaceNameLabel">RoboReq Workspace</span>
+      </div>
+      <nav>
+        <small>WORKSPACE</small>
+        <a class="active" data-page="overview">▦ Overview</a>
+        <a data-page="projects">▤ Projects</a>
+        <a data-page="requirements">☷ Requirements</a>
+        <a data-page="teams">♧ Teams</a>
+        <small>PROCUREMENT</small>
+        <a data-page="suppliers">◈ Suppliers</a>
+        <a data-page="quotations">▧ Quotations</a>
+        <a data-page="requisitions">⇧ Requisitions</a>
+        <small>INTELLIGENCE</small>
+        <a data-page="ai-workspace">✧ AI Agent <em>AI</em></a>
+        <a data-page="activity">◷ Activity Log</a>
+        <a data-page="settings">⚙ Settings</a>
+      </nav>
+      <div class="user">
+        <b id="userInitial">A</b>
+        <span class="user-info">
+          <strong id="userName">Workspace Admin</strong>
+          <small id="userRole">Administrator</small>
+        </span>
+        <button type="button" id="logoutBtn" class="logout-btn" title="Sign out" aria-label="Sign out">⏻</button>
+      </div>
+    </aside>
+
+    <!-- Primary Content Area: Top Header + Dynamic Page View -->
+    <main>
+      <header>
+        <button type="button" id="menu" aria-label="Open menu">☰</button>
+        <div class="crumb-wrap">Workspace / <b id="crumb">Overview</b></div>
+        <div class="header-actions">
+          <button type="button" id="quickAgentBtn" class="agent-chip" title="Open AI Agent">✧ <span>Ask AI Agent</span></button>
+          <button type="button" id="search">⌕ <span>Search...</span></button>
+        </div>
+      </header>
+
+      <section>
+        <div class="heading">
+          <div>
+            <small id="dateLabel">FRIDAY, DECEMBER 04, 2026</small>
+            <h1 id="title">Good afternoon ✦</h1>
+            <p id="subtitle">Here's what's happening across your procurement workspace.</p>
+          </div>
+          <div class="heading-btns">
+            <button type="button" class="secondary" id="openAgentHeadingBtn">✧ AI Audit</button>
+            <button type="button" class="primary" id="create">＋ Create new</button>
+          </div>
+        </div>
+        <!-- Dynamic page content injected by app.js render() -->
+        <div id="view"></div>
+        <footer>
+          RoboReq · Intelligent Procurement Agent
+          <span>Buildathon '26 Edition · Persistent local workspace &amp; Gemini API ready</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- Create / Edit Record Modal (Projects, Requirements, Suppliers, etc.) -->
+  <div class="backdrop" id="backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modalhead">
+        <h2 id="modalTitle">Create record</h2>
+        <button type="button" id="close" aria-label="Close modal">×</button>
+      </div>
+      <form id="form">
+        <div id="fields"></div>
+        <div class="actions">
+          <button type="button" class="secondary" id="cancel">Cancel</button>
+          <button type="submit" class="primary">Save record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Global Search Modal (triggered via Search button or Ctrl+K) -->
+  <div class="backdrop" id="searchBackdrop">
+    <div class="modal search-modal" role="dialog" aria-modal="true" aria-label="Search workspace">
+      <div class="modalhead">
+        <h2>Search workspace</h2>
+        <button type="button" id="closeSearch" aria-label="Close search">×</button>
+      </div>
+      <div class="field" style="margin-top:8px">
+        <input id="globalSearchInput" type="search" placeholder="Search projects, requirements, suppliers, quotations, or sections...">
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="runtime-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

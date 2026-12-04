@@ -1,0 +1,15 @@
+flask>=3.1.0
+flask-cors>=6.0.0
+sqlalchemy>=2.0.35
+pymysql>=1.1.1
+PyJWT>=2.9.0
+werkzeug>=3.1.0
+python-dotenv>=1.0.1
+reportlab>=4.2.5
+openpyxl>=3.1.5
+beautifulsoup4>=4.12.3
+requests>=2.32.3
+google-genai>=1.0.0
+google-adk>=1.0.0
+gunicorn>=23.0.0
+pytest>=8.3.0

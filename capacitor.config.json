@@ -1,0 +1,8 @@
+{
+  "appId": "pk.roboreq.app",
+  "appName": "RoboReq",
+  "webDir": "frontend",
+  "server": {
+    "androidScheme": "https"
+  }
+}
